@@ -1,33 +1,51 @@
-import React from 'react'
-import Navbar from './components/Navbar'
-import HeroSection from './components/HeroSection'
-import ProblemSolution from './components/ProblemSolution'
-import TargetSectors from './components/TargetSectors'
-import TechPipeline from './components/TechPipeline'
-import DemoSection from './components/DemoSection'
-import AboutSection from './components/AboutSection'
-import Footer from './components/Footer'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Layout from './components/Layout'
+import Home from './pages/Home'
+import Industries from './pages/Industries'
+import IndustryPage from './pages/IndustryPage'
+import Solutions from './pages/Solutions'
+import SolutionPage from './pages/SolutionPage'
+import Technology from './pages/Technology'
+import About from './pages/About'
+import Contact from './pages/Contact'
+import Placeholder from './pages/Placeholder'
+import NotFound from './pages/NotFound'
 
-function App() {
-    return (
-        <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-primary-200 selection:text-primary-900">
-            {/* Navigation */}
-            <Navbar />
+/* Legal copy has to come from the company, not from us — these stay stubs. */
+const LEGAL = [
+  { path: 'privacy',       title: 'Privacy Policy' },
+  { path: 'terms',         title: 'Terms & Conditions' },
+  { path: 'accessibility', title: 'Accessibility Statement' },
+]
 
-            {/* Main Content Area */}
-            <main>
-                <HeroSection />
-                <ProblemSolution />
-                <TargetSectors />
-                <TechPipeline />
-                <DemoSection />
-                <AboutSection />
-            </main>
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
 
-            {/* Footer */}
-            <Footer />
-        </div>
-    )
+          <Route path="industries" element={<Industries />} />
+          <Route path="industries/:slug" element={<IndustryPage />} />
+
+          <Route path="solutions" element={<Solutions />} />
+          <Route path="solutions/:slug" element={<SolutionPage />} />
+
+          <Route path="technology" element={<Technology />} />
+          <Route path="about" element={<About />} />
+          <Route path="contact" element={<Contact />} />
+
+          {LEGAL.map(l => (
+            <Route
+              key={l.path}
+              path={l.path}
+              element={<Placeholder kicker="Legal" title={l.title} />}
+            />
+          ))}
+
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  )
 }
-
-export default App

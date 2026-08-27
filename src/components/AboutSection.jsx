@@ -1,25 +1,22 @@
 import { useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { motion, useInView } from 'framer-motion'
-import { Target, Eye, Heart } from 'lucide-react'
 
-const values = [
+const VALUES = [
   {
-    id: 'value-access',
-    icon: Eye,
-    title: 'Radical Accessibility',
-    desc: 'We design every feature with the deaf and hard-of-hearing community at the center, not as an afterthought.',
+    id: 'value-with',
+    title: 'With, not for',
+    body: 'Nothing about a signing community should be designed without signing people in the room. We build alongside Deaf advocates, educators and interpreters — and we change things when they tell us to.',
   },
   {
-    id: 'value-precision',
-    icon: Target,
-    title: 'Research-Grade Precision',
-    desc: 'Our models are trained on peer-reviewed sign language corpora and validated by the deaf community.',
+    id: 'value-language',
+    title: 'A language, not a limitation',
+    body: 'Pakistan Sign Language is a language with its own grammar, its own humour, its own regional differences. We treat it as one — not as a set of gestures to approximate.',
   },
   {
-    id: 'value-empathy',
-    icon: Heart,
-    title: 'Empathy-Driven Design',
-    desc: 'We partner with deaf advocates, educators, and workplace inclusion specialists to build with — not for.',
+    id: 'value-honest',
+    title: 'Honest about where we are',
+    body: 'The engine is still in development, and we say so on every screen that shows it. Accessibility work loses its meaning the moment it starts overpromising.',
   },
 ]
 
@@ -32,109 +29,62 @@ export default function AboutSection() {
       id="about"
       ref={ref}
       aria-labelledby="about-heading"
-      className="section-padding bg-white"
+      className="bg-cream-100 py-24 sm:py-32"
     >
-      <div className="container-narrow">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Left — mission statement */}
-          <div>
-            <motion.span
-              initial={{ opacity: 0 }}
-              animate={inView ? { opacity: 1 } : {}}
-              transition={{ duration: 0.4 }}
-              className="text-xs font-semibold uppercase tracking-widest text-primary-600 mb-3 block"
-            >
-              About Us &amp; Mission
-            </motion.span>
+      <div className="container-wide grid grid-cols-1 gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <p className="eyebrow mb-5 text-azure-600">Who we are</p>
+          <h2 id="about-heading" className="display mb-7 text-[2.2rem] text-ink-950 sm:text-4xl">
+            We want a country where nobody has to ask to be included.
+          </h2>
+          <p className="mb-6 text-lg leading-relaxed text-ink-700">
+            Gesturly started with something small and stubborn: a room where an
+            announcement was made, and one person in it did not receive it. That
+            happens millions of times a day in Pakistan, and almost nobody
+            counts it.
+          </p>
+          <p className="mb-9 text-lg leading-relaxed text-ink-700">
+            We are engineers and linguists building the layer that closes it —
+            slowly, carefully, and in the open.
+          </p>
 
-            <motion.h2
-              id="about-heading"
+          <div className="flex flex-wrap gap-3">
+            <Link
+              to="/contact"
+              className="inline-flex items-center rounded-full brand-gradient px-6 py-3.5 text-sm font-semibold text-cream-50 no-underline shadow-glow transition-all hover:brightness-105 hover:shadow-glow-lg"
+            >
+              Get in touch
+            </Link>
+            <Link
+              to="/technology"
+              className="inline-flex items-center rounded-full border border-cream-300 bg-cream-50 px-6 py-3.5 text-sm font-semibold text-ink-800 no-underline transition-colors hover:border-azure-300 hover:text-azure-700"
+            >
+              See how it works
+            </Link>
+          </div>
+        </motion.div>
+
+        <div className="flex flex-col gap-4">
+          {VALUES.map((v, i) => (
+            <motion.article
+              key={v.id}
+              id={v.id}
+              aria-labelledby={`${v.id}-title`}
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.55, delay: 0.05 }}
-              className="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight mb-6"
+              transition={{ duration: 0.6, delay: 0.12 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="card-soft p-8"
             >
-              To build a world with{' '}
-              <span className="gradient-text">zero communication barriers.</span>
-            </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.55, delay: 0.12 }}
-              className="text-slate-600 leading-relaxed mb-6 text-base"
-            >
-              Our mission is to bridge the gap between the hearing and the deaf world
-              by providing a real-time, accessible, and intuitive AI-powered platform
-              that transforms spoken language into sign language — instantly, accurately,
-              and at scale.
-            </motion.p>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.55, delay: 0.18 }}
-              className="text-slate-600 leading-relaxed text-base"
-            >
-              Founded by engineers, linguists, and accessibility advocates, Voice2Hand
-              grew out of a shared belief: that the deaf community deserves the same
-              seamless access to information and communication that the hearing world
-              takes for granted.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.55, delay: 0.25 }}
-              className="mt-8 flex flex-wrap gap-4"
-            >
-              <a
-                href="#contact"
-                id="about-cta-contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-primary-700 rounded-lg hover:bg-primary-800 transition-colors"
-              >
-                Get in Touch
-              </a>
-              <a
-                href="#demo"
-                id="about-cta-demo"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-primary-700 border-2 border-primary-200 rounded-lg hover:border-primary-400 hover:bg-primary-50 transition-all"
-              >
-                Try Demo
-              </a>
-            </motion.div>
-          </div>
-
-          {/* Right — values */}
-          <div className="flex flex-col gap-4">
-            {values.map((v, i) => {
-              const Icon = v.icon
-              return (
-                <motion.article
-                  key={v.id}
-                  id={v.id}
-                  aria-labelledby={`${v.id}-title`}
-                  initial={{ opacity: 0, x: 24 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.1 + i * 0.1 }}
-                  className="flex gap-4 p-5 rounded-xl border border-slate-100 bg-slate-50 hover:border-primary-200 hover:bg-white transition-all"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="flex-shrink-0 w-10 h-10 rounded-lg bg-primary-100 text-primary-700 flex items-center justify-center"
-                  >
-                    <Icon size={18} />
-                  </span>
-                  <div>
-                    <h3 id={`${v.id}-title`} className="text-sm font-semibold text-slate-800 mb-1">
-                      {v.title}
-                    </h3>
-                    <p className="text-sm text-slate-500 leading-relaxed">{v.desc}</p>
-                  </div>
-                </motion.article>
-              )
-            })}
-          </div>
+              <h3 id={`${v.id}-title`} className="display mb-3 text-2xl text-ink-950">
+                {v.title}
+              </h3>
+              <p className="text-base leading-relaxed text-ink-700">{v.body}</p>
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>

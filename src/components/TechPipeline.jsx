@@ -1,159 +1,107 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { Mic, Brain, Cpu, Play } from 'lucide-react'
 
-const steps = [
+const STEPS = [
   {
-    id:      'step-voice',
-    num:     '01',
-    icon:    Mic,
-    label:   'Voice Input',
-    desc:    'Microphone captures live speech. Audio is streamed to the cloud pipeline with adaptive noise cancellation.',
-    tech:    'WebRTC · 16kHz Audio',
+    n: '01',
+    title: 'Someone speaks',
+    body: 'A teacher starts the lecture. A cashier calls the next number. A microphone picks it up — or someone simply types the sentence in.',
+    detail: 'Live speech or plain text, captured in the browser',
   },
   {
-    id:      'step-nlp',
-    num:     '02',
-    icon:    Brain,
-    label:   'NLP / Gloss Translation',
-    desc:    'A fine-tuned transformer model converts spoken text to sign-language gloss — the structured grammar used in signing.',
-    tech:    'Transformer · Gloss Grammar',
+    n: '02',
+    title: 'We work out what it means',
+    body: 'Not word by word. The sentence is matched against our Pakistan Sign Language corpus, which stores each sign as the positions a body moves through.',
+    detail: 'MediaPipe Holistic landmark data',
   },
   {
-    id:      'step-joint',
-    num:     '03',
-    icon:    Cpu,
-    label:   'Joint Rotation Mapping',
-    desc:    'Gloss tokens are mapped to precise 3D joint rotation data for every finger, hand, and body keypoint.',
-    tech:    'Inverse Kinematics · SMPL-X',
+    n: '03',
+    title: 'The signs become movement',
+    body: 'Raw positions are smoothed so the motion reads as a person signing rather than a machine twitching, then mapped onto the avatar’s skeleton.',
+    detail: 'Jitter filtering and bone mapping',
   },
   {
-    id:      'step-avatar',
-    num:     '04',
-    icon:    Play,
-    label:   '3D Avatar Animation',
-    desc:    'The computed pose stream drives the photorealistic avatar in real time, rendered directly in the browser.',
-    tech:    'Three.js · WebGL · &lt;200ms',
+    n: '04',
+    title: 'The avatar signs it',
+    body: 'The result is drawn on whatever screen is already in the room — a smartboard, a tablet, a counter display. Nothing was installed to get there.',
+    detail: 'Three.js and WebGL, rendered on the device',
   },
 ]
 
-function PipelineStep({ step, delay, isLast }) {
+function Reveal({ children, delay = 0 }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
-  const Icon = step.icon
-
+  const inView = useInView(ref, { once: true, margin: '-70px' })
   return (
-    <div className="flex-1 flex flex-col items-center md:items-start gap-0">
-      <motion.div
-        ref={ref}
-        initial={{ opacity: 0, y: 20 }}
-        animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.5, ease: 'easeOut', delay }}
-        className="w-full"
-      >
-        {/* Step number + icon row */}
-        <div className="flex items-center gap-3 mb-4">
-          <div className="flex flex-col items-center">
-            <span className="text-[10px] font-bold text-primary-400 mb-1 tracking-widest">{step.num}</span>
-            <span
-              aria-hidden="true"
-              className="w-12 h-12 rounded-xl bg-primary-700 text-white flex items-center justify-center shadow-md"
-            >
-              <Icon size={20} />
-            </span>
-          </div>
-          {/* Connector line between steps (hidden on last) */}
-          {!isLast && (
-            <div
-              aria-hidden="true"
-              className="hidden md:block flex-1 h-0.5 bg-gradient-to-r from-primary-300 to-primary-100 ml-2"
-            />
-          )}
-        </div>
-
-        {/* Content card */}
-        <article
-          id={step.id}
-          aria-label={`Pipeline step: ${step.label}`}
-          className="rounded-xl border border-slate-100 bg-white p-5 shadow-sm hover:shadow-md transition-shadow"
-        >
-          <h3 className="text-sm font-semibold text-slate-900 mb-2">{step.label}</h3>
-          <p
-            className="text-xs text-slate-500 leading-relaxed mb-3"
-            dangerouslySetInnerHTML={{ __html: step.desc }}
-          />
-          <code
-            className="text-[10px] font-mono text-primary-600 bg-primary-50 px-2 py-0.5 rounded-md"
-            dangerouslySetInnerHTML={{ __html: step.tech }}
-          />
-        </article>
-      </motion.div>
-    </div>
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 20 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay }}
+    >
+      {children}
+    </motion.div>
   )
 }
 
 export default function TechPipeline() {
-  const headRef = useRef(null)
-  const headInView = useInView(headRef, { once: true, margin: '-80px' })
-
   return (
     <section
-      id="technology"
-      aria-labelledby="tech-heading"
-      className="section-padding bg-white"
+      id="pipeline"
+      aria-labelledby="pipeline-heading"
+      className="bg-cream-100 py-24 sm:py-32"
     >
-      <div className="container-narrow">
-        <motion.header
-          ref={headRef}
-          initial={{ opacity: 0, y: 20 }}
-          animate={headInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-14"
-        >
-          <span className="text-xs font-semibold uppercase tracking-widest text-primary-600 mb-3 block">
-            Technology
-          </span>
-          <h2 id="tech-heading" className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
-            Under the Hood
-          </h2>
-          <p className="text-slate-600 text-base max-w-xl mx-auto leading-relaxed">
-            A four-stage AI pipeline converts live speech into fluent, real-time
-            3D sign language animation — all inside your browser.
-          </p>
-        </motion.header>
+      <div className="container-wide">
+        <Reveal>
+          <div className="mb-16 max-w-3xl">
+            <p className="eyebrow mb-5 text-azure-600">How it works</p>
+            <h2
+              id="pipeline-heading"
+              className="display mb-6 text-[2.3rem] text-ink-950 sm:text-4xl lg:text-5xl"
+            >
+              From a sentence in the air to a sign on the screen.
+            </h2>
+            <p className="text-lg leading-relaxed text-ink-700">
+              Four steps, all of them running inside an ordinary browser tab.
+            </p>
+          </div>
+        </Reveal>
 
-        {/* Pipeline flex row */}
-        <div className="flex flex-col md:flex-row gap-6 md:gap-4 items-start">
-          {steps.map((step, i) => (
-            <PipelineStep
-              key={step.id}
-              step={step}
-              delay={i * 0.1}
-              isLast={i === steps.length - 1}
-            />
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {STEPS.map((s, i) => (
+            <Reveal key={s.n} delay={i * 0.07}>
+              <article className="card-soft flex h-full flex-col gap-4 p-8">
+                <div className="flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-azure-50 text-xs font-bold text-azure-600"
+                  >
+                    {s.n}
+                  </span>
+                  <h3 className="text-xl font-semibold text-ink-950">{s.title}</h3>
+                </div>
+                <p className="text-base leading-relaxed text-ink-700">{s.body}</p>
+                <p className="mt-auto border-t border-cream-200 pt-4 text-sm text-ink-500">
+                  {s.detail}
+                </p>
+              </article>
+            </Reveal>
           ))}
         </div>
 
-        {/* Performance callout */}
-        <motion.aside
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          aria-label="Performance highlights"
-          className="mt-12 rounded-2xl bg-primary-900 text-white p-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center"
-        >
-          {[
-            { value: '<200ms', label: 'End-to-end Latency' },
-            { value: '98%',    label: 'Gloss Accuracy (ASL)' },
-            { value: '30 fps', label: 'Avatar Frame Rate' },
-          ].map(({ value, label }) => (
-            <div key={label} className="flex flex-col gap-1">
-              <span className="text-3xl font-bold text-blue-200">{value}</span>
-              <span className="text-xs text-blue-300 uppercase tracking-wide">{label}</span>
-            </div>
-          ))}
-        </motion.aside>
+        <Reveal delay={0.25}>
+          <div className="brand-gradient mt-6 grid grid-cols-1 gap-6 rounded-3xl p-10 text-center shadow-glow sm:grid-cols-3">
+            {[
+              { value: 'In the browser', label: 'Runs on the device, not a special box' },
+              { value: 'PSL first', label: 'Built on Pakistan Sign Language grammar' },
+              { value: 'Nothing to install', label: 'Open the link and it is running' },
+            ].map(item => (
+              <div key={item.value}>
+                <p className="display mb-1.5 text-2xl text-cream-50">{item.value}</p>
+                <p className="text-sm leading-relaxed text-azure-100">{item.label}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   )
